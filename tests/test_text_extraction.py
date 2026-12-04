@@ -972,7 +972,7 @@ def test_iss3978__get_space_char_unresolved_returns_none():
     # function must not fall back to a bare " ", since that value is used
     # elsewhere as a CID/character-code lookup key and chr(32) is not a
     # meaningful CID for composite fonts.
-    assert Font._get_space_char("Identity-H", {}) is None
+    assert Font._get_space_char("Identity-H", {}) == ""
 
 
 def test_recurse_to_target_op__excessive_intra_group_spacing(caplog):

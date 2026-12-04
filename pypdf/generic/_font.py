@@ -142,7 +142,7 @@ class Font:
     font_descriptor: FontDescriptor = field(default_factory=FontDescriptor)
     character_widths: dict[str, float] = field(default_factory=lambda: {"default": 500})
     space_width: float | int = 250
-    space_char: str | None = " "
+    space_char: str = " "
     interpretable: bool = True
 
     @staticmethod
@@ -298,11 +298,11 @@ class Font:
     def _get_space_char(
         encoding: str | dict[int, str],
         character_map: dict[Any, Any],
-    ) -> str | None:
+    ) -> str:
         """
         Find the character code representing a space glyph.
 
-        Returns ``None`` when no space glyph can be identified, e.g. for a CID
+        Returns an empty string when no space glyph can be identified, e.g. for a CID
         font whose ``/ToUnicode`` map never assigns a CID to U+0020 because the
         space glyph is never drawn. Callers must not treat the literal ``" "``
         (chr(32)) as a stand-in for an unresolved CID: for composite fonts, CID
@@ -318,7 +318,7 @@ class Font:
                 if char_str == space_char:
                     return chr(char_code)
 
-        return None
+        return ""
 
     @staticmethod
     def _get_type3_width_scale(pdf_font_dict: DictionaryObject) -> float:
@@ -341,7 +341,7 @@ class Font:
         return 1.0
 
     @staticmethod
-    def _add_default_width(current_widths: dict[str, float], flags: int, space_char: str | None) -> None:
+    def _add_default_width(current_widths: dict[str, float], flags: int, space_char: str) -> None:
         if not current_widths:
             current_widths["default"] = 500
             return
@@ -363,9 +363,9 @@ class Font:
     def _add_space_width(
         character_widths: dict[str, float],
         flags: int,
-        space_char: str | None
+        space_char: str
     ) -> float:
-        space_width = character_widths.get(space_char, 0) if space_char is not None else 0
+        space_width = character_widths.get(space_char, 0) if space_char else 0
         if space_width > 0:
             return space_width
 
